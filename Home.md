@@ -1,5 +1,4 @@
-Welcome to my devstack wiki!
+# Welcome !
 
-In this project, a realistic mini cloud set up is done.
-
-* [devstack installations and configuration](devstack-install)
+### Tutorials
+* [Openstack Cloud Deployment using devstack](devstack-install)
