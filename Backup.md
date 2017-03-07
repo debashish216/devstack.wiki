@@ -49,7 +49,7 @@ This is your host IPv6 address: fe80::8a28:e90a:e3a8:ec90
 Horizon is now available at http://192.168.130.197/dashboard
 Keystone is serving at http://192.168.130.197/identity/
 The default users are: admin and demo
-The password: iith
+The password: pwd
 ```
 
 * Congratulations ! Now you have deployed your controller node in openstack environment.
