@@ -46,6 +46,11 @@ stack    ALL=(ALL:ALL) ALL
 sudo su - stack
 ```
 
+* Export the path variable.
+```
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/sbin
+```
+
 ###### Get the software
 * Install "git" and clone the required software.
 
@@ -68,18 +73,18 @@ sudo apt-get install vim
 vim local.conf 
 ```
 
-* Edit the local.conf file as below in the controller node. My host IP is "192.168.130.207" and I wish to install everything with password "mypassword123". You may choose a different password for your setup.
+* Edit the local.conf file with below content in the controller node. My host IP is "192.168.130.102" and I wish to install everything with password "mypassword123". You may choose a different password for your setup.
 
 ```
 
 [[local|localrc]]
-MY_IP=192.168.130.207
+MY_IP=192.168.130.102
 HOST_IP=$MY_IP
 SERVICE_HOST=$MY_IP
 MYSQL_HOST=$MY_IP
 RABBIT_HOST=$MY_IP
 GLANCE_HOSTPORT=$MY_IP:9292
-ADMIN_PASSWORD=iith
+ADMIN_PASSWORD=mypassword123
 DATABASE_PASSWORD=$ADMIN_PASSWORD
 RABBIT_PASSWORD=$ADMIN_PASSWORD
 SERVICE_PASSWORD=$ADMIN_PASSWORD
@@ -125,10 +130,26 @@ unstack it and rerun after fixing the issue.
 * If you receive a message like below at the end of command execution, then the installation is fine and successful.
 
 ```
-This is your host IP address: 192.168.130.197
-This is your host IPv6 address: fe80::8a28:e90a:e3a8:ec90
-Horizon is now available at http://192.168.130.197/dashboard
-Keystone is serving at http://192.168.130.197/identity/
+=========================
+DevStack Component Timing
+=========================
+Total runtime         3040
+
+run_process            76
+test_with_retry         9
+apt-get-update         15
+pip_install           157
+restart_apache_server  31
+wait_for_service       50
+apt-get                 6
+=========================
+
+
+
+This is your host IP address: 192.168.130.102
+This is your host IPv6 address: fe80::d69b:58a8:90d5:1d96
+Horizon is now available at http://192.168.130.102/dashboard
+Keystone is serving at http://192.168.130.102/identity/
 The default users are: admin and demo
 The password: mypassword123
 ```
@@ -173,6 +194,11 @@ stack    ALL=(ALL:ALL) ALL
 sudo su - stack
 ```
 
+* Export the path variable.
+```
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/sbin
+```
+
 ###### Get the software
 * Install "git" and clone the required software.
 
@@ -195,11 +221,24 @@ sudo apt-get install vim
 vim local.conf 
 ```
 
-* Edit the local.conf file as below in the compute node.
+* Edit the local.conf file with below content in the compute node.
 
 ```
 [[local|localrc]]
-<edit here>
+HOST_IP=192.168.130.207
+SERVICE_HOST=192.168.130.102
+MYSQL_HOST=192.168.130.102
+RABBIT_HOST=192.168.130.102
+GLANCE_HOSTPORT=192.168.130.102:9292
+ADMIN_PASSWORD=<Your-Password>
+MYSQL_PASSWORD=$ADMIN_PASSWORD
+RABBIT_PASSWORD=$ADMIN_PASSWORD
+SERVICE_PASSWORD=$ADMIN_PASSWORD
+
+## Neutron options
+PUBLIC_INTERFACE=eth0
+ENABLED_SERVICES=n-cpu,rabbit,q-agt
+
 ```
 
 ###### Run Instructions
@@ -220,8 +259,21 @@ unstack it and rerun after fixing the issue.
 * If you receive a message like below at the end of command execution, then the installation is fine and successful.
 
 ```
-This is your host IP address: 192.168.130.47
-This is your host IPv6 address: fe80::8a28:e90a:e3a8:ec90
+=========================
+DevStack Component Timing
+=========================
+Total runtime   866
+
+run_process       9
+apt-get-update   11
+pip_install     204
+git_timed       386
+apt-get         224
+=========================
+
+This is your host IP address: 192.168.130.207
+This is your host IPv6 address: fe80::9b06:9601:1b07:93eb
+
 ```
 
 * Congratulations! You have successfully setup a compute node on your second ubuntu machine using devstack. You can repeat the same procedure to add multiple compute nodes to your devstack environement.
@@ -253,6 +305,13 @@ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/ga
 sudo apt-get install --reinstall  python-pastedeploy
 sudo apt-get install --reinstall python-paste
 ```
+* Error : IOError: [Errno 2] No such file or directory: '/opt/stack/tempest/.tox/tempest/lib/python2.7/site-packages/appdirs-1.4.2.dist-info/METADATA. 
+This issue happens on a fresh setup. Once the issue comes, then just unstack, stack again. You will not see the issue again.
+
+```
+./stack.sh
+```
+
 * If any error like "AssertionError: Egg-link  does not match installed location of tempest", perform below step.
 
 ```
