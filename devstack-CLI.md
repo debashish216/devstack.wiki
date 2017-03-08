@@ -28,8 +28,7 @@ Sample YAML file
 heat_template_version: 2013-05-23
 
 description: >
-  Hello world HOT template that just defines a single server.
-  Contains just base features to verify base HOT support.
+  A simple HOT template that just defines a single server.
 
 resources:
   server:
