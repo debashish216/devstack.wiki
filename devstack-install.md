@@ -311,6 +311,13 @@ This issue happens on a fresh setup. Once the issue comes, then just unstack, st
 ```
 ./stack.sh
 ```
+* [Devstack] Instance console keyboard error.
+
+```
+cd /opt/stack/noVNC
+git checkout v0.6.0
+```
+
 
 * If any error like "AssertionError: Egg-link  does not match installed location of tempest", perform below step.
 
