@@ -318,5 +318,13 @@ This issue happens on a fresh setup. Once the issue comes, then just unstack, st
 sudo pip install . 
 sudo pip install -e .
 ```
+* If you encounter any mysql error, proceed as below.
+
+```
+mkdir /var/run/mysqld
+chown mysql.mysql /var/run/mysqld
+chmod 700 /var/run/mysqld
+systemctl start mysql
+```
 
 #### Thank You !
