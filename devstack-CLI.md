@@ -10,6 +10,8 @@ $ nova list
 $ openstack server list
 $ openstack help server list
 $ openstack floating ip list
+$ heat stack-list
+$ heat stack-show <stack-name>
 ```
 
 ```
