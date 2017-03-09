@@ -73,7 +73,7 @@ sudo apt-get install vim
 vim local.conf 
 ```
 
-* Edit the local.conf file with below content in the controller node. My host IP is "192.168.130.102" and I wish to install everything with password "mypassword123". You may choose a different password for your setup.
+* Edit the local.conf file with below content in the controller node. Make sure to update ```MY_IP, ADMIN_PASSWORD and PUBLIC_INTERFACE,FLOATING_RANGE,Q_FLOATING_ALLOCATION_POOL and PUBLIC_NETWORK_GATEWAY``` depending upon your machine configuration environment.
 
 ```
 
