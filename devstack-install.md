@@ -61,14 +61,9 @@ git clone https://git.openstack.org/openstack-dev/devstack -b stable/newton
 ```
 
 ###### Environment Setup
-* Navigate to devstack/samples and copy the local.conf file to devstack folder.
+* Create a new file named as local.conf in your devstack folder.
 
 ```
-cd devstack/samples/
-ls -li
-cp local.conf ../
-cd ..
-ls -li
 sudo apt-get install vim
 vim local.conf 
 ```
@@ -209,14 +204,9 @@ git clone https://git.openstack.org/openstack-dev/devstack -b stable/newton
 ```
 
 ###### Environment Setup
-* Navigate to devstack/samples and copy the local.conf file to devstack folder.
+* Create a new file named as local.conf in your devstack folder.
 
 ```
-cd devstack/samples/
-ls -li
-cp local.conf ../
-cd ..
-ls -li
 sudo apt-get install vim
 vim local.conf 
 ```
