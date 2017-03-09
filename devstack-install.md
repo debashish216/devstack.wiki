@@ -93,7 +93,7 @@ SERVICE_PASSWORD=$ADMIN_PASSWORD
 Q_USE_SECGROUP=True
 FLOATING_RANGE="192.168.130.0/24"
 IPV4_ADDRS_SAFE_TO_USE="10.0.0.0/22"
-Q_FLOATING_ALLOCATION_POOL=start=192.168.130.235,end=192.168.130.254
+Q_FLOATING_ALLOCATION_POOL=start=192.168.130.200,end=192.168.130.254
 PUBLIC_NETWORK_GATEWAY="192.168.130.1"
 PUBLIC_INTERFACE=enp4s0
 
@@ -154,7 +154,7 @@ The default users are: admin and demo
 The password: mypassword123
 ```
 
-* Login to openstack dashboard "Horizon" by using obtaned user credentials. In the above case, open a browser window and paste host IP address (192.168.130.197). Login by username "admin" and password as "mypassword123" as set by you in the local.conf file.
+* Login to openstack dashboard "Horizon" by using obtaned user credentials. In the above case, open a browser window and paste host IP address (192.168.130.102). Login by username "admin" or "demo" and password as set by you in the local.conf file.
 
 * Congratulations! You have successfully setup the controller node on your first ubuntu machine using devstack.
 
@@ -221,7 +221,7 @@ sudo apt-get install vim
 vim local.conf 
 ```
 
-* Edit the local.conf file with below content in the compute node.
+* Edit the local.conf file with below content in the compute node. Make sure to modify ```HOST_IP``` to refer to your compute node IP address and ```SERVICE_HOST,MYSQL_HOST,RABBIT_HOST,GLANCE_HOSTPORT,ADMIN_PASSWORD``` as per the controller node IP address.
 
 ```
 [[local|localrc]]
