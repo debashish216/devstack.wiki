@@ -324,4 +324,12 @@ chmod 700 /var/run/mysqld
 systemctl start mysql
 ```
 
+* If you get error - Got "no policy json found "when run ning devstack.Then remove the /opt/stack directory and restack.
+
+```
+sudo rm -rf /opt/stack
+./unstack.sh
+./stack.sh
+```
+
 #### Thank You !
