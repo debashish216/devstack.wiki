@@ -324,7 +324,7 @@ chmod 700 /var/run/mysqld
 systemctl start mysql
 ```
 
-* If you get error - Got "no policy json found "when run ning devstack.Then remove the /opt/stack directory and restack.
+* If you get error - Got "no policy json found " while running devstack, then remove the "/opt/stack" directory and restack again.
 
 ```
 sudo rm -rf /opt/stack
