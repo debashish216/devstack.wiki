@@ -1,4 +1,4 @@
-#### Instance Creation in Devstack Environement
+#### Instance Creation in Devstack Environment
 * Log in to devstack Horizon dashboard as "demo" user. Use "demo" credentials.
 * Navigate to Project -> . Click on "Security Groups" tab.
 * Select "default" option and click on "Manage Rules". You need to add two new rules for pushing SSH and ICMP traffic to your guest VM.
@@ -19,7 +19,7 @@
   * Finally, click on "Launch Instance". 
 * A new instance will be created and it will spin up a new guest VM with configured features.
 
-* Select this guest VM named "test-vm" and click on the dropdown menu in actions column. Select "Associate a floating IP". Click on the "+" sign in the first text box. Select pool as "public" and Click on "Allocate IP". It will allocate a floating IP from a given floating IP pool.
+* Select this guest VM named "test-vm" and click on the drop down menu in actions column. Select "Associate a floating IP". Click on the "+" sign in the first text box. Select pool as "public" and Click on "Allocate IP". It will allocate a floating IP from a given floating IP pool.
 
 * After that select the appropriate port to be associated. make sure to provide/attach the port corresponding to the newly created guest VM. Then click on "Associate". After this step you instance will carry a floating IP and you can ping this IP address. 
 
