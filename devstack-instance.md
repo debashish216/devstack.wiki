@@ -26,8 +26,10 @@
 * The Instance creation is complete and you can access this VM for deploying your service. For logging into this VM via SSH, follow below procedure.
   * Go to the path on your local system, where you have saved the key pair for this VM.
   * Change the permission of "key pair". ```This step is important```.
-  * ```chmod 600 mykey.pem```
-  * ```ssh -i <your-key> <username>@<floating ip>``` For example -> ssh -i mykey.pem cirros@192.168.130.200
+    * ```chmod 600 mykey.pem```
+  * Use bellow command to log in via SSH from your local system to the guest VM.
+    * ```ssh -i <your-key> <username>@<floating ip>``` 
+    * For example -> ```ssh -i mykey.pem cirros@192.168.130.200```
 
 
 * Alternatively, you can login to the console of the VM from devstack as well.
