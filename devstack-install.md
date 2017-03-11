@@ -308,6 +308,19 @@ cd /opt/stack/noVNC
 git checkout v0.6.0
 ```
 
+* If you get an error like, "You are already running a stack.sh session", unstack and restack again. You can try clean.sh if unstack.sh don't work as expected.
+
+```
+./unstack.sh or ./clean.sh
+./stack.sh
+```
+
+* If unstack.sh or ./clean.sh are not working properly, the kill the screen sessions and restack. It should resolve the issue.
+
+```
+screen -wipe
+./stack.sh
+```
 
 * If any error like "AssertionError: Egg-link  does not match installed location of tempest", perform below step.
 
