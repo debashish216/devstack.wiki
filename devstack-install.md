@@ -347,10 +347,15 @@ sudo rm -rf /opt/stack
 
 * Linux Kernel panic issue: How to fix hung_task_timeout_secs and blocked for more than 120 seconds problem. In such a case neither CLI nor the GUI will be accessible. Change vm.dirty_ratio and vm.dirty_backgroud_ratio as shown below.
   + Edit ```/etc/sysctl.conf``` file.
-  + Add below two lines at the bottom. Save and exit.
+  + Add below two lines at the bottom. 
   ```
   vm.dirty_background_ratio = 5
   vm.dirty_ratio = 10
   ```
+  + Save and exit. Reboot the system.
+  ```
+  sudo reboot
+  ```
+
 
 #### Thank You !
